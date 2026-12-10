@@ -136,16 +136,10 @@ public class PasEntityRenderer extends LivingEntityRenderer<ArmorStand, ArmorSta
     }
 
     private static float cameraYrot(Camera camera) {
-        //? if < 1.21.11
-        //return camera.getYRot() - 90.0F;
-        //? if >= 1.21.11
         return camera.yRot() - 180.0F;
     }
 
     private static float cameraXRot(Camera camera) {
-        //? if < 1.21.11
-        //return -camera.getXRot();
-        //? if >= 1.21.11
         return -camera.xRot();
     }
 

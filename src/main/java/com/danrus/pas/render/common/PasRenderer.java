@@ -24,9 +24,6 @@ import java.util.Optional;
 public class PasRenderer {
 
     public static Identifier WOOD = Id.vanilla(
-            //? <26.1
-            //"textures/entity/armorstand/wood.png"
-            //? >=26.1
             "textures/entity/armorstand/armorstand.png"
     );
     public static Identifier STEVE = Id.vanilla("textures/entity/player/wide/steve.png");

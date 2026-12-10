@@ -5,7 +5,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+import org.spongepowered.asm.service.MixinService;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 
@@ -23,11 +25,11 @@ public abstract class PasCompatPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName){
         if (!anounced) {
             anounced = true;
-            if (shouldApply()) {
+            if (shouldApply(targetClassName)) {
                 logger.info("[Player Armor Stands] Compatibility for {} are detected.", getModName());
             }
         }
-        return shouldApply();
+        return shouldApply(targetClassName);
     }
 
     @Override
@@ -55,6 +57,18 @@ public abstract class PasCompatPlugin implements IMixinConfigPlugin {
 
     }
 
-    protected abstract boolean shouldApply();
+    /**
+     * Mixin plugins run before the mod entrypoints, so there is no platform yet:
+     * look for the target class itself instead of asking the loader about the mod.
+     */
+    protected boolean shouldApply(String targetClassName) {
+        try {
+            MixinService.getService().getBytecodeProvider().getClassNode(targetClassName);
+            return true;
+        } catch (ClassNotFoundException | IOException e) {
+            return false;
+        }
+    }
+
     protected abstract String getModName();
 }

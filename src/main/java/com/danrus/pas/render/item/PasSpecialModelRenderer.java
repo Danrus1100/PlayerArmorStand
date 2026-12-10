@@ -38,11 +38,7 @@ public class PasSpecialModelRenderer implements SpecialModelRenderer<ItemRenderD
         this.state = state;
     }
     @Override
-    //? if <26.1 {
-    /*public void submit(@Nullable ItemRenderData argument, ItemDisplayContext displayContext, PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, int packedOverlay, boolean hasFoilType, int outlineColor){
-    *///?} else {
     public void submit(@Nullable ItemRenderData argument, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int packedLight, int packedOverlay, boolean hasFoilType, int outlineColor) {
-    //?}
         SkinData skin;
         CapeData cape;
         NameInfo info;
@@ -108,7 +104,6 @@ public class PasSpecialModelRenderer implements SpecialModelRenderer<ItemRenderD
     }
 
     public static record Unbaked(PasModelPoseSettings state) implements SpecialModelRenderer.Unbaked
-            //? >= 26.1
             <ItemRenderData>
     {
 
@@ -124,26 +119,15 @@ public class PasSpecialModelRenderer implements SpecialModelRenderer<ItemRenderD
             return new PasSpecialModelRenderer(pasModel, state);
         }
 
-        //? <26.1 {
-        /*@Override
-        public @Nullable SpecialModelRenderer<?> bake(BakingContext context) {
-            return bake(context.entityModelSet());
-        }
-        *///?} else {
         @Override
         @SuppressWarnings("unchecked")
         public @Nullable SpecialModelRenderer<ItemRenderData> bake(BakingContext context) {
             return (SpecialModelRenderer<ItemRenderData>) bake(context.entityModelSet());
         }
-        //?}
 
         @Override
         public MapCodec
-            //? <26.1 {
-            /*<? extends SpecialModelRenderer.Unbaked>
-            *///?} else {
             <Unbaked>
-             //?}
         type() {
             return MAP_CODEC;
         }

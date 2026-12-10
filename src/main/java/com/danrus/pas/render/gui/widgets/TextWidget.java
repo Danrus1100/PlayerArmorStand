@@ -22,9 +22,6 @@ public class TextWidget extends AbstractWidget {
 
     @Override
     protected void
-    //? <26.1
-    //renderWidget
-    //? >=26.1
     extractWidgetRenderState
     //~ screen_render
     (GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {

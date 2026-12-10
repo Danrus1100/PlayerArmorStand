@@ -13,6 +13,7 @@ import com.danrus.pas.impl.translators.skin.FileSkinTranslator;
 import com.danrus.pas.impl.translators.skin.MojangSkinTranslator;
 import com.danrus.pas.impl.translators.skin.NamemcSkinTranslator;
 import com.danrus.pas.managers.PasManager;
+import com.danrus.pas.platform.Platform;
 import com.danrus.pas.render.armorstand.PlayerArmorStandModel;
 import com.danrus.pas.render.common.PasRenderer;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -25,7 +26,15 @@ public class PlayerArmorStandsClient {
     public static final String[] RPS = new String[]{"3d_items_with_head", "3d_items_player_like"};
     public static final String DEFAULT_RP = RPS[0];
 
-    public static void initialize() {
+    private static Platform platform;
+
+    public static Platform getPlatform() {
+        return platform;
+    }
+
+    public static void initialize(Platform loaderPlatform) {
+        platform = loaderPlatform;
+
         PasManager.getInstance();
         FeatureRegistry features = FeatureRegistry.getInstance();
         features.register(new OverlayFeature("", 100));

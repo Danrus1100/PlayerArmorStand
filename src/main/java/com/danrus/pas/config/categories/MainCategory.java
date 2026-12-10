@@ -1,6 +1,5 @@
 package com.danrus.pas.config.categories;
 
-//? if yacl {
 import com.danrus.pas.ModExecutor;
 import com.danrus.pas.config.DownloadStatusDisplay;
 import com.danrus.pas.config.SkinReloadTime;
@@ -34,7 +33,6 @@ public class MainCategory {
                 .group(OptionGroup.createBuilder()
                         .name(Component.translatable("pas.config.group.armorstands"))
 
-                        //? !forge {
                         .option(Option.<Boolean>createBuilder()
                                 .name(Component.translatable("pas.config.hide_params_on_label"))
                                 .binding(
@@ -44,7 +42,6 @@ public class MainCategory {
                                 )
                                 .controller(TickBoxControllerBuilder::create)
                                 .build())
-                        //?}
 
                         .option(Option.<String>createBuilder()
                                 .name(Component.translatable("pas.config.default_skin"))
@@ -133,5 +130,4 @@ public class MainCategory {
                 .build();
     }
 }
-//?}
 

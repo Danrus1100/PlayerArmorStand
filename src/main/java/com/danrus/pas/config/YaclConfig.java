@@ -1,6 +1,5 @@
 package com.danrus.pas.config;
 
-//? if yacl {
 import com.danrus.pas.config.categories.MainCategory;
 import com.danrus.pas.config.categories.PossessiveCategory;
 import com.danrus.pas.impl.holder.SkinData;
@@ -98,9 +97,6 @@ public class YaclConfig extends PasConfig {
         HANDLER.save();
         SkinData.DEFAULT_TEXTURE = HANDLER.instance().showArmorStandWhileDownloading
             ? Id.vanilla(
-                //? <26.1
-                //"textures/entity/armorstand/wood.png"
-                //? >=26.1
                 "textures/entity/armorstand/armorstand.png"
             )
             : Id.vanilla("textures/entity/player/wide/steve.png");
@@ -160,4 +156,3 @@ public class YaclConfig extends PasConfig {
         return skinReloadTime;
     }
 }
-//?}

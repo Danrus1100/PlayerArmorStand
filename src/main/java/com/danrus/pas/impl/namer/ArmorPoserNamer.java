@@ -1,6 +1,5 @@
 package com.danrus.pas.impl.namer;
 
-//? if armorposer {
 
 import com.danrus.pas.compat.armorposer.mixin.accessor.ArmorStandScreenAccessor;
 import com.danrus.pas.render.gui.ArmorStandNamerAdapter;
@@ -41,4 +40,3 @@ public class ArmorPoserNamer implements ArmorStandNamerAdapter {
         return screen;
     }
 }
-//?}

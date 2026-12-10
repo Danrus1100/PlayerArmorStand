@@ -88,13 +88,12 @@ public class PasConfiguratorScreen extends Screen {
         super(Component.literal("Player Armor Stand Configurator"));
         this.parent = parent;
         this.entity = new ArmorStand(Minecraft.getInstance().level, 0, 0, 0);
-        //? >=26.2
-        //this.entity.setId(-1);
+        this.entity.setId(-1);
         this.info = NameInfo.parse(parent.getNameInputValue()).toBuilder();
         setEntityName(this.info.compile());
 
         this.acceptButton = Button.builder(Component.translatable("pas.menu.accept").withStyle(ChatFormatting.GREEN), b -> acceptName()).bounds(width, height/2 - 110, 100, 20).build();
-        this.cancelButton = Button.builder(Component.translatable("pas.menu.cancel").withStyle(ChatFormatting.RED), b -> Minecraft.getInstance().setScreen(parent.getScreen())).bounds(width, height/2 + 110, 100, 20).build();
+        this.cancelButton = Button.builder(Component.translatable("pas.menu.cancel").withStyle(ChatFormatting.RED), b -> Minecraft.getInstance().setScreenAndShow(parent.getScreen())).bounds(width, height/2 + 110, 100, 20).build();
 
         skinTabButton = new TabButton(5, 5, 80, 15, Component.translatable("pas.menu.tab.skin"));
         capeTabButton = new TabButton(105, 5, 80, 15, Component.translatable("pas.menu.tab.cape"));
@@ -458,7 +457,7 @@ public class PasConfiguratorScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent.getScreen());
+        this.minecraft.setScreenAndShow(parent.getScreen());
         acceptName();
     }
 
@@ -489,7 +488,7 @@ public class PasConfiguratorScreen extends Screen {
     }
 
     private void acceptName() {
-        Minecraft.getInstance().setScreen(parent.getScreen());
+        Minecraft.getInstance().setScreenAndShow(parent.getScreen());
         String toAnvil = info.compile();
         parent.setNameInputValue(toAnvil);
     }

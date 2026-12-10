@@ -12,8 +12,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.model.object.armorstand.ArmorStandArmorModel;
-//? if < 1.21.9 {
-//?}
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.core.Rotations;
 import net.minecraft.network.chat.Component;

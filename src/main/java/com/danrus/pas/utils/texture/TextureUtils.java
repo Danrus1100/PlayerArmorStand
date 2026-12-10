@@ -83,11 +83,7 @@ public final class TextureUtils {
         Minecraft.getInstance().execute(() -> {
             DynamicTexture texture = null;
             try {
-                //? if <=1.21.4 {
-                /*texture = new DynamicTexture(image);
-                *///?} else {
                 texture = new DynamicTexture(identifier::toString, image);
-                //?}
                 Minecraft.getInstance().getTextureManager().register(identifier, texture);
                 clearOverlayCacheFor(identifier);
                 future.complete(identifier);

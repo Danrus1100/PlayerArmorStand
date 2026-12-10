@@ -1,4 +1,3 @@
-//? if fabric {
 package com.danrus.pas.loaders.fabric;
 
 import com.danrus.pas.PlayerArmorStandsClient;
@@ -18,7 +17,7 @@ public class FabricEntrypoint implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PlayerArmorStandsClient.initialize();
+        PlayerArmorStandsClient.initialize(new FabricPlatform());
 
         FabricLoader.getInstance().getModContainer(PlayerArmorStandsClient.MOD_ID).ifPresent(container -> {
             for (String packName : PlayerArmorStandsClient.RPS) {
@@ -38,4 +37,3 @@ public class FabricEntrypoint implements ModInitializer {
         } ));
     }
 }
-//?}

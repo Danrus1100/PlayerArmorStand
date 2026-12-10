@@ -27,11 +27,9 @@ public abstract class PasConfig {
     }
 
     public static PasConfig getInstance() {
-        //? if yacl {
         if (ModUtils.isModLoaded(ModUtils.YACL_MOD_ID)) {
             return YaclConfig.get();
         }
-        //?}
         return getInstance(DummyConfig::new);
     }
 
@@ -43,11 +41,9 @@ public abstract class PasConfig {
     }
 
     public static void init() {
-        //? if yacl {
         if (ModUtils.isModLoaded(ModUtils.YACL_MOD_ID)) {
             YaclConfig.initialize();
         }
-        //?}
     }
 
     public abstract boolean isEnableMod();
