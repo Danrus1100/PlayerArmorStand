@@ -15,6 +15,7 @@ import com.mojang.blaze3d.Blaze3D;
 
 import com.danrus.pas.impl.data.skin.FileTextureSkinData;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.Rotations;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.jspecify.annotations.NonNull;
 
 public class PasConfiguratorScreen extends Screen {
 
@@ -369,10 +372,9 @@ public class PasConfiguratorScreen extends Screen {
 
 
     @Override
-    //~ screen_render
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(g, mouseX, mouseY, partialTick);
-        g.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, this.width / 2 - 128, this.height / 2 - 128 + 18, 256, 256);
+    public void extractBackground(@NonNull GuiGraphicsExtractor g) {
+        super.extractBackground(g);
+        g.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, this.width / 2 - 128, this.height / 2 - 128 + 18, 256, 256);
     }
 
     @Override
@@ -385,8 +387,8 @@ public class PasConfiguratorScreen extends Screen {
         }
 
         boolean showOpenFolder = "F".equals(info.getDesiredProvider()) && tabManager.getActiveTab().getName().equals("skin");
-        openFolderButton.visible = showOpenFolder;
-        openFolderLabel.visible = showOpenFolder;
+        openFolderButton.setVisible(showOpenFolder);
+        openFolderLabel.setVisible(showOpenFolder);
         openFolderButton.active = showOpenFolder;
         openFolderLabel.active = showOpenFolder;
 
@@ -394,15 +396,15 @@ public class PasConfiguratorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
 
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
 
         if (isAnimating) {
-            currentRotation = lerp(currentRotation, targetRotation, ANIMATION_SPEED, partialTick);
-            currentHeadX = lerp(currentHeadX, targetHeadX, ANIMATION_SPEED, partialTick);
-            currentHeadY = lerp(currentHeadY, targetHeadY, ANIMATION_SPEED, partialTick);
-            currentHeadZ = lerp(currentHeadZ, targetHeadZ, ANIMATION_SPEED, partialTick);
+            currentRotation = lerp(currentRotation, targetRotation, ANIMATION_SPEED, g.partialTicks());
+            currentHeadX = lerp(currentHeadX, targetHeadX, ANIMATION_SPEED, g.partialTicks());
+            currentHeadY = lerp(currentHeadY, targetHeadY, ANIMATION_SPEED, g.partialTicks());
+            currentHeadZ = lerp(currentHeadZ, targetHeadZ, ANIMATION_SPEED, g.partialTicks());
 
             if (Math.abs(currentRotation - targetRotation) < 0.01f) {
                 isAnimating = false;

@@ -3,6 +3,7 @@ package com.danrus.pas.render.gui.widgets;
 import com.danrus.pas.utils.mc.ModUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
@@ -27,13 +28,11 @@ public class ButtonWithIcon extends Button {
     }
 
     @Override
-    protected void
-    extractContents
-    (GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
-        guiGraphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.active ? SPRITES.enabled() : SPRITES.disabled(), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ModUtils.getARGBwhite(this.alpha));
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.active ? SPRITES.enabled() : SPRITES.disabled(), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ModUtils.getARGBwhite(this.alpha));
         int i = this.active ? 16777215 : 10526880;
-        guiGraphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.icon, this.getX() + 1, this.getY() + 1, 18, 18);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, this.icon, this.getX() + 1, this.getY() + 1, 18, 18);
         this.extractScrollingStringOverContents(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE), this.getMessage(), 2);
     }
 }

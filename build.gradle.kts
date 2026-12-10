@@ -5,7 +5,7 @@ import me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment
 import org.gradle.api.tasks.bundling.Jar
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.18.4" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
     id("net.neoforged.gradle.userdev") version "7.1.39" apply false
 
     id("dev.isxander.mtk.multiloader") version "0.1.11"

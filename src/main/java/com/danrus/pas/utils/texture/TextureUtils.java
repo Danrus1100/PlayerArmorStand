@@ -15,13 +15,13 @@ import com.danrus.pas.utils.files.ImageIO;
 import com.danrus.pas.utils.mc.Id;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.Map;
@@ -81,18 +81,13 @@ public final class TextureUtils {
 
         CompletableFuture<Identifier> future = new CompletableFuture<>();
         Minecraft.getInstance().execute(() -> {
-            DynamicTexture texture = null;
-            try {
-                texture = new DynamicTexture(identifier::toString, image);
-                Minecraft.getInstance().getTextureManager().register(identifier, texture);
+            try (image) {
+                TextureManager textureManager = Minecraft.getInstance().getTextureManager();
+                textureManager.registerProvider(identifier, new PasExternalTextureProvider(image));
+                textureManager.getTexture(identifier); // upload now, not on first use
                 clearOverlayCacheFor(identifier);
                 future.complete(identifier);
             } catch (Exception e) {
-                if (texture != null) {
-                    texture.close();
-                } else {
-                    image.close();
-                }
                 PlayerArmorStandsClient.LOGGER.warn("Failed to register texture: {}", identifier, e);
                 future.completeExceptionally(e);
             }
@@ -136,26 +131,20 @@ public final class TextureUtils {
      */
     @Nullable
     public static NativeImage copyNativeImage(Identifier identifier) {
-        AbstractTexture texture = Minecraft.getInstance().getTextureManager().getTexture(identifier);
-        if (texture instanceof DynamicTexture dynamicTexture) {
-            NativeImage pixels = dynamicTexture.getPixels();
-            if (pixels == null) {
-                return null;
-            }
-
-            NativeImage copy = new NativeImage(pixels.getWidth(), pixels.getHeight(), true);
+        TextureHandle handle = Minecraft.getInstance().getTextureManager().getTexture(identifier);
+        if (handle instanceof PasTextureResources pas) {
+            NativeImage pixels = pas.image();
+            NativeImage copy = new NativeImage(pixels.getWidth(), pixels.getHeight(), false);
             copy.copyFrom(pixels);
             return copy;
         }
 
-        if (texture instanceof SimpleTexture resourceTexture) {
-            try {
-                return resourceTexture.loadContents(Minecraft.getInstance().getResourceManager()).image();
-            } catch (Exception e) {
-                PlayerArmorStandsClient.LOGGER.warn("Failed to load texture image for: {}", identifier, e);
-            }
+        try (InputStream input = Minecraft.getInstance().getResourceManager().open(identifier)) {
+            return NativeImage.read(input);
+        } catch (IOException e) {
+            PlayerArmorStandsClient.LOGGER.warn("Failed to load texture image for: {}", identifier, e);
+            return null;
         }
-        return null;
     }
 
     public static Identifier getOverlayedTexture(

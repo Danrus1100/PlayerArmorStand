@@ -11,6 +11,7 @@ import com.danrus.pas.render.common.PasModelSettings;
 import com.danrus.pas.render.common.PasRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
+import net.minecraft.client.model.ArmorStandModelTransformer;
 import net.minecraft.client.model.object.armorstand.ArmorStandArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -41,7 +42,7 @@ public class PasEntityRenderer extends LivingEntityRenderer<ArmorStand, ArmorSta
         this.armorStandRenderer = new ArmorStandRenderer(context);
         this.pasRenderer = new PasRenderer(
                 new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).bakeRoot()),
-                new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).apply(HumanoidModel.BABY_TRANSFORMER).bakeRoot()),
+                new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).apply(ArmorStandModelTransformer.ARMOR_STAND_SMALL).bakeRoot()),
                 false
         );
 
