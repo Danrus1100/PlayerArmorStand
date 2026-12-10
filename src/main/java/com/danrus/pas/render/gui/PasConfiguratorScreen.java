@@ -11,12 +11,12 @@ import com.danrus.pas.render.gui.widgets.EnterEditBox;
 import com.danrus.pas.render.gui.widgets.PasSliderButtonImpl;
 import com.danrus.pas.render.gui.widgets.TextWidget;
 import com.danrus.pas.utils.mc.Id;
+import com.mojang.blaze3d.Blaze3D;
 
 import com.danrus.pas.impl.data.skin.FileTextureSkinData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -42,7 +42,7 @@ public class PasConfiguratorScreen extends Screen {
     public static final Identifier MCCAPES_LOGO = Id.pas("minecraftcapes");
     public static final Identifier FILE_LOGO = Id.pas("file");
     public static final Identifier WIDE_ARM_LOGO = Id.pas("wide");
-    public static final Identifier SLIM_ARM_LOGO = Id.pas("slim");
+    public static final Identifier SLIM_ARM_LOGO = Id.pas("enabled");
 
     public static final Identifier YES_LOGO = Id.pas("yes");
     public static final Identifier NO_LOGO = Id.pas("no");
@@ -106,21 +106,21 @@ public class PasConfiguratorScreen extends Screen {
 
         armTypeButton = new ButtonWithIcon(0, 0, 120, 20,
                 info.isSlim() ? SLIM_ARM_LOGO : WIDE_ARM_LOGO,
-                Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "slim" : "wide")),
+                Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "enabled" : "wide")),
                 button -> {
                     info.setSlim(!info.isSlim());
                     ((ButtonWithIcon) button).icon = info.isSlim() ? SLIM_ARM_LOGO : WIDE_ARM_LOGO;
-                    button.setMessage(Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "slim" : "wide")));
+                    button.setMessage(Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "enabled" : "wide")));
                     setEntityName(info.compile());
                 });
 
         armTypeButton2 = new ButtonWithIcon(0, 0, 120, 20,
                 info.isSlim() ? SLIM_ARM_LOGO : WIDE_ARM_LOGO,
-                Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "slim" : "wide")),
+                Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "enabled" : "wide")),
                 button -> {
                     info.setSlim(!info.isSlim());
                     ((ButtonWithIcon) button).icon = info.isSlim() ? SLIM_ARM_LOGO : WIDE_ARM_LOGO;
-                    button.setMessage(Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "slim" : "wide")));
+                    button.setMessage(Component.translatable("pas.menu.tab.skin.arm_type." + (info.isSlim() ? "enabled" : "wide")));
                     setEntityName(info.compile());
                 });
 
@@ -158,7 +158,7 @@ public class PasConfiguratorScreen extends Screen {
         openFolderLabel = new TextWidget(0, 0, 100, 20, Component.translatable("pas.menu.tab.skin.open_folder"));
         openFolderButton = Button.builder(Component.translatable("pas.menu.tab.skin.open_folder.button"), button -> {
             FileTextureSkinData.SKINS_PATH.toFile().mkdirs();
-            Util.getPlatform().openFile(FileTextureSkinData.SKINS_PATH.toFile());
+            Blaze3D.openPath(FileTextureSkinData.SKINS_PATH);
         }).bounds(0, 0, 120, 20).build();
 
         this.tabManager = new TabManager(this);

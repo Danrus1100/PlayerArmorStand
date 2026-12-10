@@ -2,6 +2,7 @@ package com.danrus.pas.api.info;
 
 import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.reg.FeatureRegistry;
+import com.danrus.pas.impl.features.GlintFeature;
 import com.danrus.pas.config.PasConfig;
 import com.danrus.pas.impl.features.CapeFeature;
 import com.danrus.pas.impl.features.OverlayFeature;
@@ -9,7 +10,6 @@ import com.danrus.pas.impl.features.SkinProviderFeature;
 import com.danrus.pas.impl.features.SlimFeature;
 import com.danrus.pas.impl.features.DisplayNameFeature;
 import com.danrus.pas.utils.info.NIParser;
-import com.danrus.pas.utils.mc.Id;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -28,14 +28,6 @@ public record NameInfo(
     public static final NameInfo EMPTY = new NameInfo();
     private static final Map<NameInfo, String> COMPILED_CACHE =
             Collections.synchronizedMap(new WeakHashMap<>());
-    public static Map<String, NameInfo> MEMES = Map.of(
-            "данечка разработчик", meme(Id.pas("textures/lol/danechka_razrabotchik.png")),
-            "дакимакура", meme(Id.pas("textures/lol/dakimakura.png")),
-            "гига крео", meme(Id.pas("textures/lol/gigakreo.png")),
-            "strange link", meme(Id.pas("textures/lol/link.png")),
-            "странная ссылка", meme(Id.pas("textures/lol/link.png")),
-            "сисюлики", meme(Id.pas("textures/lol/boobs.png"))
-    );
 
     private static NameInfo meme(Identifier texture) {
         return new NameInfo("", defaultFeatures(), texture, 2);
@@ -54,7 +46,7 @@ public record NameInfo(
         this(base, defaultFeatures(), null, 2);
     }
 
-    static Map<Class<? extends RenameFeature>, RenameFeature> defaultFeatures() {
+    public static Map<Class<? extends RenameFeature>, RenameFeature> defaultFeatures() {
         Map<Class<? extends RenameFeature>, RenameFeature> m = new LinkedHashMap<>();
         for (RenameFeature f : FeatureRegistry.getInstance().getOrderedDefaults()) {
             m.put(f.getClass(), f);
@@ -72,11 +64,10 @@ public record NameInfo(
     }
 
     public static NameInfo parse(String input) {
-        String lower = input.toLowerCase();
         if (PasConfig.getInstance().isShowEasterEggs()) {
-            NameInfo meme = MEMES.get(lower);
-            if (meme != null) {
-                return meme;
+            Optional<NameInfo> meme = PlayerArmorStandsClient.getMemeManager().getMeme(input);
+            if (meme.isPresent()) {
+                return meme.get();
             }
         }
         return NIParser.getInstance().parse(input);
@@ -172,7 +163,12 @@ public record NameInfo(
 
     public boolean isSlim() {
         SlimFeature feature = getFeature(SlimFeature.class);
-        return feature != null && feature.isSlim();
+        return feature != null && feature.isEnabled();
+    }
+
+    public boolean isGlint() {
+        GlintFeature feature = getFeature(GlintFeature.class);
+        return feature != null && feature.isEnabled();
     }
 
     public boolean hasCape() {
@@ -222,7 +218,12 @@ public record NameInfo(
 
         public boolean isSlim() {
             SlimFeature f = getFeature(SlimFeature.class);
-            return f != null && f.isSlim();
+            return f != null && f.isEnabled();
+        }
+
+        public boolean isGlint() {
+            GlintFeature f = getFeature(GlintFeature.class);
+            return f != null && f.isEnabled();
         }
 
         public boolean hasCape() {
@@ -268,6 +269,10 @@ public record NameInfo(
 
         public Builder setSlim(boolean s) {
             return addFeature(new SlimFeature(s));
+        }
+
+        public Builder setGlint(boolean s) {
+            return addFeature(new GlintFeature(s));
         }
 
         public Builder setCapeEnabled(boolean e) {

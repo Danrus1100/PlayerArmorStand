@@ -157,7 +157,7 @@ public class PlayerArmorStandModel extends ArmorStandArmorModel {
 
         // lol meme
 
-        partdefinition.addOrReplaceChild("lol", CubeListBuilder.create().texOffs(0, 0).addBox(-32, -32, 0, 64, 64, 0), PartPose.offset(0.0f, 3.0f, 0.0f));
+        partdefinition.addOrReplaceChild("lol", CubeListBuilder.create().texOffs(0, 0).addBox(-32.0F, -32.0F, -0.01F, 64.0F, 64.0F, 0.02F), PartPose.offset(0.0f, 3.0f, 0.0f));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
     }

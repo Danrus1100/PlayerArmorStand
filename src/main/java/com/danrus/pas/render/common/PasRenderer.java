@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -28,7 +29,12 @@ public class PasRenderer {
     );
     public static Identifier STEVE = Id.vanilla("textures/entity/player/wide/steve.png");
 
+    final PartDrawExecutor DRAW = (poseStack, part, texture, nodeCollector, glint, packedLight, packedOverlay) -> drawPart(
+            poseStack, part, glint ? RenderTypes.itemTranslucentGlint(texture) : RenderTypes.entityTranslucent(texture), nodeCollector, packedLight, packedOverlay
+    );
+
     private final PlayerArmorStandModel model;
+    private final PlayerArmorStandModel memeModel;
     @Nullable
     private final PlayerArmorStandModel smallModel;
     private final boolean inGui;
@@ -41,52 +47,54 @@ public class PasRenderer {
         this.model = model;
         this.smallModel = smallModel;
         this.inGui = inGui;
+        this.memeModel = new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).bakeRoot());
+        this.memeModel.getMemePart().visible = true;
     }
 
     public void submit(SkinData skinData, @Nullable CapeData capeData, NameInfo info, SubmitNodeCollector collector, PasModelSettings settings, PoseStack poseStack, int packedLight, int packedOverlay) {
         if (info.lolmeme() != null) {
-            setupAnim(info, model, settings);
             drawMeme(info.lolmeme(), collector, poseStack, packedLight, packedOverlay);
             return;
         }
+        prepareQueue();
         if (inGui && info.shouldUpsideDown()) rotatePoseToUpsideDown(poseStack);
         PlayerArmorStandModel modelToRender = (settings.isSmall() && smallModel != null) ? smallModel : model;
         setupAnim(info, modelToRender, settings);
         for (ModelPart part : modelToRender.getOriginalParts()) {
-            drawPart(poseStack, part, RenderTypes.entityCutout(WOOD), collector, packedLight, packedOverlay);
+            DRAW.draw(poseStack, part, WOOD, collector, settings.foil(), packedLight, packedOverlay);
         }
         boolean showDefaultSkin = info.isEmpty() || PlayerArmorStandModel.showArmorStandWhileDownload(Optional.of(skinData));
         Identifier location = showDefaultSkin ? STEVE : PasManager.getInstance().getSkinWithOverlayTexture(info);
         for (ModelPart part : modelToRender.getPlayerParts()) {
-            drawPart(poseStack, part, RenderTypes.entityTranslucent(location), collector, packedLight, packedOverlay);
-        }
-
-        if (settings.foil()) {
-            for (ModelPart part : modelToRender.getOriginalParts()) {
-                drawPart(poseStack, part, RenderTypes.glint(), collector, packedLight, packedOverlay);
-            }
-
-            for (ModelPart part : modelToRender.getPlayerParts()) {
-                drawPart(poseStack, part, RenderTypes.glint(), collector, packedLight, packedOverlay);
-            }
+            DRAW.draw(poseStack, part, location, collector, settings.foil(), packedLight, packedOverlay);
         }
 
         if (info.hasCape() && capeData != null && !capeData.getTexture().equals(CapeData.DEFAULT_TEXTURE)) {
-            drawPart(poseStack, modelToRender.getCape(), RenderTypes.entityTranslucent(capeData.getTexture()), collector, packedLight, packedOverlay);
-
-            if (settings.foil()) {
-                drawPart(poseStack, modelToRender.getCape(), RenderTypes.glint(), collector, packedLight, packedOverlay);
-            }
+            DRAW.draw(poseStack, modelToRender.getCape(), PasManager.getInstance().getCapeTexture(info), collector, settings.foil(), packedLight, packedOverlay);
         }
+
+        runSolid();
+        if (settings.foil()) {
+            runGlint();
+        }
+    }
+
+    private void prepareQueue() {
+    }
+
+    private void runSolid() {
+    }
+
+    private void runGlint() {
     }
 
     private void rotatePoseToUpsideDown(PoseStack poseStack) {
         poseStack.translate(0.0F, 0.975F, 0.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(180.0F));
     }
 
     private void drawMeme(@NotNull Identifier texture, SubmitNodeCollector collector, PoseStack poseStack, int packedLight, int packedOverlay) {
-        drawPart(poseStack, model.getMemePart(), RenderTypes.entitySolid(texture), collector, packedLight, packedOverlay);
+        drawPart(poseStack, memeModel.getMemePart(), RenderTypes.entityTranslucentCull(texture), collector, packedLight, packedOverlay);
     }
 
     private static void setupAnim(NameInfo info, PlayerArmorStandModel model, PasModelSettings settings) {
@@ -160,5 +168,10 @@ public class PasRenderer {
                     part.skipDraw
             );
         }
+    }
+
+    @FunctionalInterface
+    private interface PartDrawExecutor {
+        void draw(PoseStack poseStack, ModelPart part, Identifier texture, SubmitNodeCollector nodeCollector, boolean glint, int packedLight, int packedOverlay);
     }
 }

@@ -6,6 +6,7 @@ import com.danrus.pas.config.PasConfig;
 import com.danrus.pas.impl.features.*;
 import com.danrus.pas.impl.holder.CapeData;
 import com.danrus.pas.impl.holder.SkinData;
+import com.danrus.pas.impl.lol.LolMemeManager;
 import com.danrus.pas.impl.translators.cape.MinecraftCapesTranslator;
 import com.danrus.pas.impl.translators.cape.MojangCapeTranslator;
 import com.danrus.pas.impl.translators.cape.NamemcCapeTranslator;
@@ -27,13 +28,15 @@ public class PlayerArmorStandsClient {
     public static final String DEFAULT_RP = RPS[0];
 
     private static Platform platform;
+    private static LolMemeManager MEME_MANAGER;
 
     public static Platform getPlatform() {
         return platform;
     }
 
-    public static void initialize(Platform loaderPlatform) {
+    public static void initialize(Platform loaderPlatform, LolMemeManager memeManager) {
         platform = loaderPlatform;
+        MEME_MANAGER = memeManager;
 
         PasManager.getInstance();
         FeatureRegistry features = FeatureRegistry.getInstance();
@@ -41,6 +44,7 @@ public class PlayerArmorStandsClient {
         features.register(new CapeFeature(false, "M", ""));
         features.register(new SkinProviderFeature("M"));
         features.register(new SlimFeature(false));
+        features.register(new GlintFeature(false));
         features.register(new DisplayNameFeature(false, ""));
 
         InfoTranslators translator = InfoTranslators.getInstance();
@@ -52,5 +56,9 @@ public class PlayerArmorStandsClient {
         translator.register(CapeData.class, new MinecraftCapesTranslator());
 
         PasConfig.init();
+    }
+
+    public static LolMemeManager getMemeManager() {
+        return MEME_MANAGER;
     }
 }

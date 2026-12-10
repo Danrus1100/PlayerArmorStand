@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "renames": "данечка разработчик",
+      "texture": "pas:textures/lol/danechka_razrabotchik.png"
+    },
+    {
+      "renames": "дакимакура",
+      "texture": "pas:textures/lol/dakimakura.png"
+    },
+    {
+      "renames": "гига крео",
+      "texture": "pas:textures/lol/gigakreo.png"
+    },
+    {
+      "renames": ["strange link", "странная ссылка"],
+      "texture": "pas:textures/lol/link.png"
+    },
+    {
+      "renames": "сисюлики",
+      "texture": "pas:textures/lol/boobs.png"
+    }
+  ]
+}

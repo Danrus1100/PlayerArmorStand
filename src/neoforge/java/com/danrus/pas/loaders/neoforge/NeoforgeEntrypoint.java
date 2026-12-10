@@ -18,6 +18,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -32,7 +33,9 @@ import java.nio.file.Path;
 public class NeoforgeEntrypoint {
 
     public NeoforgeEntrypoint(IEventBus modBus, ModContainer container) {
-        PlayerArmorStandsClient.initialize(new NeoforgePlatform());
+        NeoforgeLolMemeManager memeManager = new NeoforgeLolMemeManager();
+        modBus.addListener(AddClientReloadListenersEvent.class, event -> event.addListener(Id.pas("lol"), memeManager));
+        PlayerArmorStandsClient.initialize(new NeoforgePlatform(), memeManager);
 
         container.registerExtensionPoint(IConfigScreenFactory.class, (modContainer, parent) -> {
             if (ModUtils.isModLoaded(ModUtils.YACL_MOD_ID)) {
